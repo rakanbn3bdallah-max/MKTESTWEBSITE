@@ -345,6 +345,11 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
 .vid-bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 12px; border-top: 2px solid var(--edge); }
 .vid-bar p { color: var(--muted); font-size: .82rem; }
 .ds-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lib-row.dl3 { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+.lib-row.dl4 { grid-template-columns: minmax(0, 1fr) auto auto auto auto; }
+.dlrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.dlrow .btn { flex: 1 1 auto; min-height: 42px; font-size: .88rem; }
+@media (max-width: 720px) { .lib-row.dl3, .lib-row.dl4 { grid-template-columns: 1fr 1fr; } .lib-row.dl3 > div:first-child, .lib-row.dl4 > div:first-child { grid-column: 1 / -1; } }
 .target-tag { font-family: var(--pixel); font-size: .5rem; background: var(--coin); color: #16120E; padding: 5px 6px; border-radius: 3px; white-space: nowrap; }
 
 /* ---------- 404 (8bitcn NotFound1: "You made the Ogre angry!") ---------- */
@@ -606,6 +611,10 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
             </div>
             <p class="find-count" id="find-count" aria-live="polite"></p>
           </div>
+          <div class="panel" id="deck-dl" hidden>
+            <h3>Download These Slides</h3>
+            <div class="dlrow" id="deck-dlrow"></div>
+          </div>
           <div class="panel" id="deck-links" hidden>
             <h3>Videos and Links on This Slide</h3>
             <div class="linklist" id="deck-linklist"></div>
@@ -737,6 +746,11 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
   const chById = id => CH.find(c => c.id === +id);
   const DS = (window.MKT_SULTAN && window.MKT_SULTAN.decks) || [];   // Dr. Sultan's own slide decks
   const dsById = id => DS.find(c => c.id === +id);
+  const fileSlug = t => t.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const pearsonPdf = c => `downloads/Pearson-Ch${c.id}-${fileSlug(c.title)}.pdf`;
+  const dlBtns = (c, ds, cls = 'btn') => ds && c.dl
+    ? `<a class="${cls}" href="${c.dl.pdf}" download>⬇ PDF</a><a class="${cls}" href="${c.dl.pptx}" download>⬇ PowerPoint</a>`
+    : `<a class="${cls}" href="${pearsonPdf(c)}" download>⬇ PDF</a>`;
   const allQ = CH.flatMap(c => c.questions.map(q => Object.assign(q, { ch: c.id })));
   const qById = Object.fromEntries(allQ.map(q => [q.id, q]));
   const MID = CH.filter(c => c.exam === 'midterm');
@@ -1086,10 +1100,11 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     // library: every chapter's slides and matching textbook chapter
     const lib = $('#lib-list'); lib.innerHTML = '';
     for (const c of CH) {
-      lib.append(el('div', { class: 'lib-row' }, `
+      lib.append(el('div', { class: 'lib-row dl3' }, `
         <div><b><span class="n">CH ${c.id}</span>${esc(c.title)}</b><small>${c.exam === 'midterm' ? 'Midterm + Final' : 'Final only'} · ${c.slides.length} slides · textbook pages ${c.book.first}–${c.book.last}</small></div>
         <a class="btn" href="#ch${c.id}-slides">Ch ${c.id} Slides</a>
-        <a class="btn" href="#ch${c.id}-book">Ch ${c.id} Textbook</a>`));
+        <a class="btn" href="#ch${c.id}-book">Ch ${c.id} Textbook</a>
+        ${dlBtns(c, false)}`));
     }
 
     // Dr. Sultan's own decks
@@ -1099,10 +1114,11 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       const v = c.slides.reduce((n, s) => n + (s.links || []).filter(l => l.kind === 'video').length, 0);
       const k = c.slides.reduce((n, s) => n + new Set((s.links || []).filter(l => l.kind === 'link').map(l => l.url)).size, 0);
       const extra = [v && `${v} video${v > 1 ? 's' : ''}`, k && `${k} link${k > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
-      dl.append(el('div', { class: 'lib-row' }, `
+      dl.append(el('div', { class: 'lib-row dl4' }, `
         <div><b><span class="n">CH ${c.id}</span>${esc(c.title)}</b><small>${c.slides.length} slides${extra ? ' · ' + extra : ''}</small></div>
         ${chById(c.id) ? `<a class="btn" href="#ch${c.id}-slides">Pearson Slides</a>` : '<span></span>'}
-        <a class="btn primary" href="#ds${c.id}">Open Slides</a>`));
+        <a class="btn primary" href="#ds${c.id}">Open Slides</a>
+        ${dlBtns(c, true)}`));
     }
   }
   function placeMario() {
@@ -1278,6 +1294,8 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       $('#deck-alt').onclick = () => { location.hash = ds ? `ch${chId}-slides` : `ds${chId}`; };
       $('#deck-practice').onclick = () => { location.hash = `ch${chId}-quiz`; };
       $('#deck-practice').hidden = !(pc && pc.questions.length); // chapters without a test bank (Ch. 9) have nothing to practice
+      $('#deck-dl').hidden = kind === 'book';
+      $('#deck-dlrow').innerHTML = kind === 'book' ? '' : dlBtns(c, ds);
       $('#deck-texth').textContent = kind === 'book' ? 'Page Text' : 'Slide Text';
       $('#deck-prev').setAttribute('aria-label', `Previous ${unit(kind)}`); $('#deck-next').setAttribute('aria-label', `Next ${unit(kind)}`);
       deck = { kind, ch: chId, i: 1 };

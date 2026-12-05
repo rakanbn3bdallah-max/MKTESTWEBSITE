@@ -125,3 +125,7 @@ separate from the Pearson worlds. Route: `#ds<chapter>` or `#ds<chapter>-<slide>
 - Every picture that carries a link or a YouTube video gets a clickable area at the same position over the slide image
   (red "PLAY"/"OPEN" tag) and an entry in "Videos and Links on This Slide". YouTube plays in a pop-up player
   (youtube-nocookie embed) with an "Open on YouTube" fallback; web links open in a new tab.
+- Downloads (`site/downloads/`): each Dr. Sultan deck as the original PowerPoint and a LibreOffice PDF (web links kept; the
+  YouTube videos added as clickable links at the picture's position with pypdf), and each Pearson chapter as a PDF built
+  from its slide images (`Pearson-Ch<N>-<Title>.pdf`; the page computes this name from the chapter title, so rebuild the
+  PDF if a title changes). Buttons sit in the Library rows, the Dr. Sultan rows and a "Download These Slides" panel in the reader.
