@@ -335,6 +335,22 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
 .modal-img { background: var(--page); display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
 .modal-img img { max-width: 100%; max-height: min(70vh, 640px); object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
 .modal .stage-bar { border-top: 2px solid var(--edge); }
+/* Dr. Sultan slides: clickable areas over pictures that carry a video or link */
+.hot { position: absolute; pointer-events: none; }
+.hot a, .hot button { position: absolute; pointer-events: auto; display: block; padding: 0; margin: 0; border: 2px dashed rgba(229, 37, 33, .0); background: transparent; border-radius: 4px; cursor: pointer; transition: border-color .15s, background .15s; }
+.hot a:hover, .hot button:hover, .hot a:focus-visible, .hot button:focus-visible { border-color: var(--red); background: rgba(229, 37, 33, .08); outline: none; }
+.hot .tag { position: absolute; right: 6px; bottom: 6px; background: var(--red); color: #fff; font-family: var(--pixel); font-size: .5rem; line-height: 1; padding: 6px 7px; border: 2px solid #000; box-shadow: 2px 2px 0 #000; white-space: nowrap; }
+.hot .small .tag { right: auto; left: 100%; bottom: auto; top: 50%; transform: translate(6px, -50%); }
+.thumb .lk { position: absolute; right: 0; top: 0; background: var(--red); color: #fff; font-family: var(--pixel); font-size: .5rem; padding: 4px 5px; }
+.linklist { display: grid; gap: 8px; }
+.linklist .btn { justify-content: flex-start; text-align: left; min-height: 42px; font-size: .88rem; overflow-wrap: anywhere; }
+.linklist .btn small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; }
+.vid-box { width: min(1040px, 100%); }
+.vid-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid-bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 12px; border-top: 2px solid var(--edge); }
+.vid-bar p { color: var(--muted); font-size: .82rem; }
+.ds-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .target-tag { font-family: var(--pixel); font-size: .5rem; background: var(--coin); color: #16120E; padding: 5px 6px; border-radius: 3px; white-space: nowrap; }
 
 /* ---------- 404 (8bitcn NotFound1: "You made the Ogre angry!") ---------- */
@@ -519,6 +535,16 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       </div>
     </section>
 
+    <section class="block" id="sultan">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Dr. Sultan Slides</h2>
+          <p>Our doctor's own slides, as he shows them in class. A red <b>▶ PLAY</b> or <b>↗ OPEN</b> tag on a picture means it holds a video or a link: click the picture to watch or open it, or use the list beside the slide.</p>
+        </div>
+        <div class="library" id="ds-list"></div>
+      </div>
+    </section>
+
     <section class="block" id="worlds">
       <div class="wrap">
         <div class="sec-head">
@@ -559,13 +585,14 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       <div class="crumbs">
         <a class="btn ghost" href="#home">◀ Map</a>
         <h2 class="t" id="deck-title"></h2>
+        <button class="btn" type="button" id="deck-alt" hidden>Dr. Sultan Slides</button>
         <button class="btn" type="button" id="deck-switch">Open the Textbook</button>
         <button class="btn primary" type="button" id="deck-practice">Practice This Chapter</button>
       </div>
       <div class="deck">
         <div>
           <div class="stage" id="deck-stagebox">
-            <div class="stage-img" id="deck-stage"><img id="deck-img" alt="" width="1280" height="720"></div>
+            <div class="stage-img" id="deck-stage"><img id="deck-img" alt="" width="1280" height="720"><div class="hot" id="deck-hot"></div></div>
             <div class="stage-bar">
               <button class="btn navbtn" type="button" id="deck-prev" aria-label="Previous">◀</button>
               <span class="pos" id="deck-pos"></span>
@@ -585,6 +612,10 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
               <button class="btn navbtn" type="button" id="find-next" aria-label="Next match" disabled>▶</button>
             </div>
             <p class="find-count" id="find-count" aria-live="polite"></p>
+          </div>
+          <div class="panel" id="deck-links" hidden>
+            <h3>Videos and Links on This Slide</h3>
+            <div class="linklist" id="deck-linklist"></div>
           </div>
           <div class="panel">
             <h3 id="deck-texth">Slide Text</h3>
@@ -683,9 +714,23 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     </div>
   </div>
 </div>
+<div class="modal" id="vid" hidden role="dialog" aria-modal="true" aria-labelledby="vid-ttl">
+  <div class="modal-box vid-box">
+    <div class="modal-top">
+      <span class="ttl" id="vid-ttl">Video</span>
+      <button class="btn navbtn" type="button" id="vid-close" aria-label="Close the video">✕</button>
+    </div>
+    <div class="vid-frame" id="vid-frame"></div>
+    <div class="vid-bar">
+      <p>If the video doesn't play here, open it on YouTube.</p>
+      <a class="btn" id="vid-yt" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" hidden></div>
 
 <script src="data.js"></script>
+<script src="sultan.js"></script>
 <script>
 (() => {
   'use strict';
@@ -697,6 +742,8 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
   if (!D) { document.getElementById('main').innerHTML = '<div class="wrap screen"><h2>Study data did not load.</h2><p>Make sure data.js sits next to this page, then reload.</p></div>'; return; }
   const CH = D.chapters;
   const chById = id => CH.find(c => c.id === +id);
+  const DS = (window.MKT_SULTAN && window.MKT_SULTAN.decks) || [];   // Dr. Sultan's own slide decks
+  const dsById = id => DS.find(c => c.id === +id);
   const allQ = CH.flatMap(c => c.questions.map(q => Object.assign(q, { ch: c.id })));
   const qById = Object.fromEntries(allQ.map(q => [q.id, q]));
   const MID = CH.filter(c => c.exam === 'midterm');
@@ -1051,6 +1098,19 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
         <a class="btn" href="#ch${c.id}-slides">Ch ${c.id} Slides</a>
         <a class="btn" href="#ch${c.id}-book">Ch ${c.id} Textbook</a>`));
     }
+
+    // Dr. Sultan's own decks
+    const dl = $('#ds-list'); dl.innerHTML = '';
+    $('#sultan').hidden = !DS.length;
+    for (const c of DS) {
+      const v = c.slides.reduce((n, s) => n + (s.links || []).filter(l => l.kind === 'video').length, 0);
+      const k = c.slides.reduce((n, s) => n + new Set((s.links || []).filter(l => l.kind === 'link').map(l => l.url)).size, 0);
+      const extra = [v && `${v} video${v > 1 ? 's' : ''}`, k && `${k} link${k > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
+      dl.append(el('div', { class: 'lib-row' }, `
+        <div><b><span class="n">CH ${c.id}</span>${esc(c.title)}</b><small>${c.slides.length} slides${extra ? ' · ' + extra : ''}</small></div>
+        ${chById(c.id) ? `<a class="btn" href="#ch${c.id}-slides">Pearson Slides</a>` : '<span></span>'}
+        <a class="btn primary" href="#ds${c.id}">Open Slides</a>`));
+    }
   }
   function placeMario() {
     const stairs = $('#stairs'); if (!stairs) return;
@@ -1098,12 +1158,13 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     let m;
     if ((m = h.match(/^ch(\d+)-(slides|book)(?:-(\d+))?$/)) && chById(m[1])) { openDeck(m[2], +m[1], +(m[3] || 1)); return; }
     if ((m = h.match(/^ch(\d+)-quiz$/)) && chById(m[1])) { startQuiz(h); return; }
+    if ((m = h.match(/^ds(\d+)(?:-(\d+))?$/)) && dsById(m[1])) { openDeck('ds', +m[1], +(m[2] || 1)); return; }
     if (/^quiz-(midterm|final|misses)$/.test(h)) { startQuiz(h); return; }
-    if (!['home', 'main', 'worlds', 'modes', 'find', 'library'].includes(h)) {
+    if (!['home', 'main', 'worlds', 'modes', 'find', 'library', 'sultan'].includes(h)) {
       show('lost'); window.scrollTo(0, 0); return;
     }
     show('home'); renderHome();
-    if (['worlds', 'modes', 'find', 'library'].includes(h)) { const t = document.getElementById(h); if (t) t.scrollIntoView(); } else window.scrollTo(0, 0);
+    if (['worlds', 'modes', 'find', 'library', 'sultan'].includes(h)) { const t = document.getElementById(h); if (t) t.scrollIntoView(); } else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
   document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) location.hash = g.dataset.go; });
@@ -1121,6 +1182,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     return bookLoading;
   }
   function items(kind, chId) {
+    if (kind === 'ds') return dsById(chId).slides;
     if (kind !== 'book') return chById(chId).slides;
     const b = BOOK && BOOK.chapters.find(x => x.id === chId);
     return b ? b.pages.map(p => ({ img: p.img, title: `Page ${p.p}`, text: p.text, p: p.p })) : [];
@@ -1199,7 +1261,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
 
   let deck = { kind: 'slides', ch: 0, i: 1 }, find = { q: '', hits: [] };
   async function openDeck(kind, chId, n) {
-    const c = chById(chId); show('slides');
+    const ds = kind === 'ds', c = ds ? dsById(chId) : chById(chId); show('slides');
     if (kind === 'book' && !(await loadBook())) {
       $('#deck-title').innerHTML = `<small>Textbook · Chapter ${c.id}</small>The textbook pages did not load. Check your connection and reload.`;
       return;
@@ -1208,15 +1270,21 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     if (deck.kind !== kind || deck.ch !== chId || !$('#deck-thumbs').children.length) {
       $('#deck-title').innerHTML = kind === 'book'
         ? `<small>Textbook · Chapter ${c.id} · pages ${c.book.first}–${c.book.last}</small>${esc(c.title)}`
+        : ds ? `<small>Dr. Sultan Slides · Chapter ${c.id} · ${list.length} slides</small>${esc(c.title)}`
         : `<small>Slides · Chapter ${c.id} · ${list.length} slides</small>${esc(c.title)}`;
       $('#deck-stagebox').classList.toggle('book', kind === 'book');
       const th = $('#deck-thumbs'); th.innerHTML = ''; th.classList.toggle('book', kind === 'book');
       list.forEach((s, i) => th.append(el('button', { class: 'thumb', type: 'button', 'aria-label': kind === 'book' ? s.title : `Slide ${i + 1}: ${s.title}`, onclick: () => deckJump(i + 1) },
-        `<img src="${s.img}" alt="" loading="lazy" width="124" height="${kind === 'book' ? 165 : 78}"><span class="n">${kind === 'book' ? 'p.' + s.p : i + 1}</span>`)));
+        `<img src="${s.img}" alt="" loading="lazy" width="124" height="${kind === 'book' ? 165 : 78}"><span class="n">${kind === 'book' ? 'p.' + s.p : i + 1}</span>${s.links ? `<span class="lk" aria-hidden="true">${s.links.some(l => l.kind === 'video') ? '▶' : '↗'}</span>` : ''}`)));
+      const pc = chById(chId); // the Pearson chapter with the same number, if the site has it
       $('#deck-switch').textContent = kind === 'book' ? 'Open the Slides' : 'Open the Textbook';
+      $('#deck-switch').hidden = ds && !pc;
       $('#deck-switch').onclick = () => { location.hash = `ch${chId}-${kind === 'book' ? 'slides' : 'book'}`; };
+      $('#deck-alt').hidden = !(ds ? pc : dsById(chId));
+      $('#deck-alt').textContent = ds ? 'Pearson Slides' : 'Dr. Sultan Slides';
+      $('#deck-alt').onclick = () => { location.hash = ds ? `ch${chId}-slides` : `ds${chId}`; };
       $('#deck-practice').onclick = () => { location.hash = `ch${chId}-quiz`; };
-      $('#deck-practice').hidden = !c.questions.length; // chapters without a test bank (Ch. 9) have nothing to practice
+      $('#deck-practice').hidden = !(pc && pc.questions.length); // chapters without a test bank (Ch. 9) have nothing to practice
       $('#deck-texth').textContent = kind === 'book' ? 'Page Text' : 'Slide Text';
       $('#deck-prev').setAttribute('aria-label', `Previous ${unit(kind)}`); $('#deck-next').setAttribute('aria-label', `Next ${unit(kind)}`);
       deck = { kind, ch: chId, i: 1 };
@@ -1224,13 +1292,14 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       window.scrollTo(0, 0);
     }
     deck = { kind, ch: chId, i: Math.min(Math.max(1, n), list.length) };
-    lastCh = chId; store.set('lastCh', lastCh); $('#hud-world').textContent = chId;
+    if (!ds) { lastCh = chId; store.set('lastCh', lastCh); $('#hud-world').textContent = chId; }
     paintDarkBtns(); paintDeck();
   }
   function paintDeck() {
-    const c = chById(deck.ch), list = items(deck.kind, deck.ch), s = list[deck.i - 1];
+    const c = deck.kind === 'ds' ? dsById(deck.ch) : chById(deck.ch), list = items(deck.kind, deck.ch), s = list[deck.i - 1];
     if (!s) return;
     const img = $('#deck-img'), book = deck.kind === 'book';
+    paintLinks(s);
     img.width = book ? 960 : 1280; img.height = book ? 1242 : 720;
     img.alt = book ? `Textbook chapter ${c.id}, page ${s.p}` : `Chapter ${c.id}, slide ${deck.i}: ${s.title}`;
     setPageImg(img, s.img);
@@ -1243,6 +1312,49 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     // warm the next page (and its dark version when dark pages are on)
     const nx = list[deck.i]; if (nx) { if (darkOn()) darkVersion(nx.img); else { const pre = new Image(); pre.src = nx.img; } }
   }
+  // videos and links: a clickable area over each picture, plus a list beside the slide
+  function linkHost(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } }
+  function paintLinks(s) {
+    const L = s.links || [], hot = $('#deck-hot'), list = $('#deck-linklist');
+    hot.innerHTML = ''; list.innerHTML = ''; $('#deck-links').hidden = !L.length;
+    const seen = new Set();
+    L.forEach((l, k) => {
+      const vid = l.kind === 'video', name = vid ? `Play video ${k + 1}` : (l.label || linkHost(l.url));
+      if (l.box) {
+        const small = l.box[2] < .2 || l.box[3] < .12;
+        const node = vid ? el('button', { type: 'button', 'aria-label': `Play the video on this slide`, onclick: () => playVideo(l.yt, s.title) })
+                         : el('a', { href: l.url, target: '_blank', rel: 'noopener', 'aria-label': `Open ${name} in a new tab` });
+        node.style.left = l.box[0] * 100 + '%'; node.style.top = l.box[1] * 100 + '%';
+        node.style.width = l.box[2] * 100 + '%'; node.style.height = l.box[3] * 100 + '%';
+        if (small) node.classList.add('small');
+        node.append(el('span', { class: 'tag', 'aria-hidden': 'true' }, vid ? '▶ PLAY' : '↗ OPEN'));
+        hot.append(node);
+      }
+      if (seen.has(l.url)) return; seen.add(l.url);
+      list.append(vid
+        ? el('button', { class: 'btn', type: 'button', onclick: () => playVideo(l.yt, s.title) }, `<span>▶ Play the video<small>YouTube</small></span>`)
+        : el('a', { class: 'btn', href: l.url, target: '_blank', rel: 'noopener' }, `<span>↗ ${esc(l.label || 'Open the link')}<small>${esc(linkHost(l.url))}</small></span>`));
+    });
+    placeHot();
+  }
+  function placeHot() { // keep the clickable layer exactly over the picture, whatever size it is drawn at
+    const img = $('#deck-img'), hot = $('#deck-hot');
+    hot.style.left = img.offsetLeft + 'px'; hot.style.top = img.offsetTop + 'px';
+    hot.style.width = img.offsetWidth + 'px'; hot.style.height = img.offsetHeight + 'px';
+  }
+  $('#deck-img').addEventListener('load', placeHot);
+  window.addEventListener('resize', placeHot);
+  let vidBack = null;
+  function playVideo(id, title) {
+    vidBack = document.activeElement;
+    $('#vid-ttl').textContent = title || 'Video';
+    $('#vid-frame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title || 'Video')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('#vid-yt').href = `https://www.youtube.com/watch?v=${id}`;
+    $('#vid').hidden = false; document.body.style.overflow = 'hidden'; $('#vid-close').focus();
+  }
+  function closeVideo() { $('#vid').hidden = true; $('#vid-frame').innerHTML = ''; document.body.style.overflow = ''; if (vidBack && vidBack.focus) vidBack.focus(); }
+  $('#vid-close').addEventListener('click', closeVideo);
+  $('#vid').addEventListener('click', e => { if (e.target.id === 'vid') closeVideo(); });
   function paintText(t) {
     const box = $('#deck-text');
     if (!t) { box.textContent = deck.kind === 'book' ? 'This page has no text.' : 'This slide is an image or video with no text of its own.'; return; }
@@ -1270,7 +1382,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     const k = dir > 0 ? (find.hits.find(x => x > deck.i) || find.hits[0]) : ([...find.hits].reverse().find(x => x < deck.i) || find.hits[find.hits.length - 1]);
     deckJump(k);
   }
-  function deckJump(n) { history.replaceState(null, '', `#ch${deck.ch}-${deck.kind}-${n}`); deck.i = n; paintDeck(); }
+  function deckJump(n) { history.replaceState(null, '', deck.kind === 'ds' ? `#ds${deck.ch}-${n}` : `#ch${deck.ch}-${deck.kind}-${n}`); deck.i = n; paintDeck(); }
   const deckGo = d => { const n = deck.i + d; if (n >= 1 && n <= items(deck.kind, deck.ch).length) deckJump(n); };
   $('#deck-prev').addEventListener('click', () => deckGo(-1));
   $('#deck-next').addEventListener('click', () => deckGo(1));
@@ -1445,6 +1557,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       e.preventDefault(); const fi = $('#find-in'); fi.focus(); fi.select(); return;
     }
     if (e.target.matches('input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!$('#vid').hidden) { if (e.key === 'Escape') closeVideo(); return; }
     if (!$('#modal').hidden) {
       if (e.key === 'Escape') closeModal(); else if (e.key === 'ArrowLeft') modalGo(-1); else if (e.key === 'ArrowRight') modalGo(1);
       else if (e.key === 'Tab') { const f = [...$('#modal').querySelectorAll('button:not([disabled])')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }

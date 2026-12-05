@@ -114,3 +114,14 @@ Group-project material (guidelines, gates, deadlines, team) never goes on the si
 - **Stopping the dev server:** kill only the node process whose command line contains `dev_server`, never every node.exe.
 - **Backups before changes:** copy `site/page.html`, `index.html`, `data.js`, `book.js`, `tools/` and this workflow into
   `backups/<date>_<reason>/`. Restore = copy the files back and republish `page.html` to the same URL.
+
+## Dr. Sultan Slides section (added Dec 2026)
+Our doctor's own decks (the 2026 PPTX files: Ch 1, 2, 3, 4, 5, 6, 7, 9, 14) live in their own home-page section, `#sultan`,
+separate from the Pearson worlds. Route: `#ds<chapter>` or `#ds<chapter>-<slide>`; they open in the same slide reader.
+- `tools/sultan/extract.py` (slide text), `tools/sultan/links.py` (hyperlinks and online videos, with each picture's position
+  read from the slide XML) and `tools/sultan/build_sultan.py` (writes `site/sultan.js` and `site/sultan/chN/NN.jpg`).
+  Render the PPTX files to PDF with LibreOffice, then `pdftoppm -jpeg -jpegopt quality=72 -scale-to-x 1280`.
+- Hidden slides (`show="0"`, e.g. Ch 6 slide 20, Ch 7 slide 60) are skipped, as in the doctor's slideshow.
+- Every picture that carries a link or a YouTube video gets a clickable area at the same position over the slide image
+  (red "PLAY"/"OPEN" tag) and an entry in "Videos and Links on This Slide". YouTube plays in a pop-up player
+  (youtube-nocookie embed) with an "Open on YouTube" fallback; web links open in a new tab.
