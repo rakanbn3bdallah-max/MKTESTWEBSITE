@@ -22,7 +22,8 @@ Group-project material (guidelines, gates, deadlines, team) never goes on the si
 - Chapter 6 (Attitude Formation) is taught on 26 Oct, after the midterm, so it is **final only**.
 - Final (Dr. Sultan's email, 6 Dec 2026): Thu 24 Dec 2026, 8:00 AM, in person on Blackboard, 50 MCQs. Covers book
   chapters 2, 3, 6, 7, 9, 14 only (NOT 1, 4, 5, 11). Site Ch. 9 (Communication and Persuading Consumer) covers book 7 + 9.
-  `FINAL_IDS` in page.html drives the Final Mix and the exam labels. Older note: It also covers Chapters 7, 9 and 11. Chapter 9 (Communication and Persuading Consumer)
+  Chapters 1, 4 and 5 were removed from the site (slides, questions, textbook, Dr. Sultan decks, downloads) on 6 Dec 2026;
+  they are still in git history (before commit removing them). `FINAL_IDS` in page.html drives the Final Mix and the exam labels. Older note: It also covers Chapters 7, 9 and 11. Chapter 9 (Communication and Persuading Consumer)
   is on the site (slides + textbook, no test bank yet); 7 and 11 have no slides here yet.
 
 ## Steps (tools in run order)

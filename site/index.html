@@ -796,7 +796,8 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
   paintThemeBtn();
 
   let progress = store.get('progress', {});   // qid -> 1 (last answer right) | 0 (wrong)
-  let lastCh = store.get('lastCh', 1);
+  let lastCh = store.get('lastCh', CH[0].id);
+  if (!chById(lastCh)) lastCh = CH[0].id; // chapters 1, 4 and 5 were removed (not on the final)
   const coins = () => Object.values(progress).filter(v => v === 1).length;
   const misses = () => Object.keys(progress).filter(k => progress[k] === 0 && qById[k]);
 
@@ -1076,7 +1077,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     $('#lede-slides').textContent = CH.reduce((n, c) => n + c.slides.length, 0) + ' slides';
     $('#lede-qs').textContent = allQ.length + ' test-bank questions';
     $('#mode-mid-txt').textContent = `${MID.reduce((n, c) => n + c.questions.length, 0)} questions from Chapters ${MID.map(c => c.id).join(', ')}.`;
-    $('#mode-fin-txt').textContent = `${finQ.length} questions from Chapters 2, 3, 6 and 14. Chapters 7 and 9 (Persuading Consumers, Reference Groups) have slides and textbook only, no test bank yet. Chapters 1, 4 and 5 are not on the final.`;
+    $('#mode-fin-txt').textContent = `${finQ.length} questions from Chapters 2, 3, 6 and 14. Chapters 7 and 9 (Persuading Consumers, Reference Groups) have slides and textbook only, no test bank yet.`;
     const m = misses().length;
     $('#mode-miss-txt').textContent = m ? `${m} question${m === 1 ? '' : 's'} you missed, saved on this device.` : 'Nothing missed yet. Questions you get wrong will collect here.';
     $('#mode-miss').disabled = !m;

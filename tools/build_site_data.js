@@ -7,11 +7,8 @@ const root = path.resolve(__dirname, '..');
 const tmp = path.join(root, '.tmp');
 
 const chapters = [
-  { id: 1, title: 'Consumer Behavior and Technology', exam: 'midterm' },
   { id: 2, title: 'Consumer Segmentation', exam: 'midterm' },
   { id: 3, title: 'Consumer Motivation and Personality', exam: 'midterm' },
-  { id: 4, title: 'Consumer Perception and Positioning', exam: 'midterm' },
-  { id: 5, title: 'Consumer Learning', exam: 'midterm' },
   { id: 6, title: 'Consumer Attitude Formation and Change', exam: 'final' },
   { id: 9, title: 'Communication and Persuading Consumer', exam: 'final' },
   { id: 14, title: 'Consumer Decision-Making and Diffusion of Innovations', exam: 'final' },
