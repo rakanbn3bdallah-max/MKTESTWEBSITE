@@ -20,7 +20,9 @@ Group-project material (guidelines, gates, deadlines, team) never goes on the si
 - Midterm: Mon 26 Oct 2026, 12:00–1:00 PM Riyadh (rescheduled from Wed 21 Oct). Chapters 1–5 only. The syllabus also lists "15" (the doctor's typo
   for **Chapter 14, Consumer Decision-Making**), but the doctor later said Chapter 14 is not on the midterm, so it is **final only**.
 - Chapter 6 (Attitude Formation) is taught on 26 Oct, after the midterm, so it is **final only**.
-- Final: Thu 24 Dec 2026, 8:00 AM, comprehensive. It also covers Chapters 7, 9 and 11. Chapter 9 (Communication and Persuading Consumer)
+- Final (Dr. Sultan's email, 6 Dec 2026): Thu 24 Dec 2026, 8:00 AM, in person on Blackboard, 50 MCQs. Covers book
+  chapters 2, 3, 6, 7, 9, 14 only (NOT 1, 4, 5, 11). Site Ch. 9 (Communication and Persuading Consumer) covers book 7 + 9.
+  `FINAL_IDS` in page.html drives the Final Mix and the exam labels. Older note: It also covers Chapters 7, 9 and 11. Chapter 9 (Communication and Persuading Consumer)
   is on the site (slides + textbook, no test bank yet); 7 and 11 have no slides here yet.
 
 ## Steps (tools in run order)

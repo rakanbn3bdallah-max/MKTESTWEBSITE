@@ -482,7 +482,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
               <div class="cd-cell"><b>--</b><span>MIN</span></div><div class="cd-cell"><b>--</b><span>SEC</span></div>
             </div>
             <p class="cd-note">Covers Chapters 1–5. The doctor confirmed Chapter 14 (Consumer Decision-Making) is not on the midterm, and Chapter 6 is taught after it, so both are on the final only. Counting down to 12:00 PM, Riyadh.</p>
-            <div class="cd-final"><span>Final exam · Thu 24 Dec 2026, 8:00 AM · comprehensive</span><b id="cd-fin">–</b></div>
+            <div class="cd-final"><span>Final exam · Thu 24 Dec 2026, 8:00 AM · Chapters 2, 3, 6, 7, 9, 14</span><b id="cd-fin">–</b></div>
           </div>
           <div class="countdown" aria-live="off">
             <div class="cd-head"><h2>Final</h2><span class="chip fin">Thu 24 Dec · 8:00 AM</span></div>
@@ -490,7 +490,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
               <div class="cd-cell"><b>--</b><span>DAYS</span></div><div class="cd-cell"><b>--</b><span>HRS</span></div>
               <div class="cd-cell"><b>--</b><span>MIN</span></div><div class="cd-cell"><b>--</b><span>SEC</span></div>
             </div>
-            <p class="cd-note">Comprehensive: every chapter on this site, plus Chapters 7 and 11. Counting down to 8:00 AM, Riyadh.</p>
+            <p class="cd-note">50 multiple-choice questions on Blackboard, in class. Covers Chapters 2, 3, 6, 7, 9 and 14. Bring a charged laptop or tablet; phones are not allowed. Counting down to 8:00 AM, Riyadh.</p>
           </div>
           </div>
         </div>
@@ -528,7 +528,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
           <button class="mode" type="button" data-go="quiz-final">
             <span class="chip fin">Final</span>
             <h3>Final Mix</h3>
-            <p id="mode-fin-txt">All chapters here, including Attitude Formation.</p>
+            <p id="mode-fin-txt">Chapters 2, 3, 6, 7, 9 and 14.</p>
             <span class="go">PRESS START ▶</span>
           </button>
           <button class="mode" type="button" data-go="quiz-misses" id="mode-miss">
@@ -762,6 +762,12 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
   const allQ = CH.flatMap(c => c.questions.map(q => Object.assign(q, { ch: c.id })));
   const qById = Object.fromEntries(allQ.map(q => [q.id, q]));
   const MID = CH.filter(c => c.exam === 'midterm');
+  // Dr. Sultan's final (email, 6 Dec 2026): book chapters 2, 3, 6, 7, 9, 14. On this site Ch. 9 (Communication and
+  // Persuading Consumer) is the deck that covers book chapters 7 Persuading Consumers and 9 Reference Groups / WOM.
+  const FINAL_IDS = [2, 3, 6, 9, 14];
+  const onFinal = c => FINAL_IDS.includes(c.id);
+  const examLabel = c => c.exam === 'midterm' ? (onFinal(c) ? 'Midterm + Final' : 'Midterm only') : 'Final only';
+  const finQ = allQ.filter(q => FINAL_IDS.includes(q.ch));
 
   /* ---------- storage (per device, optional) ---------- */
   const store = {
@@ -1044,7 +1050,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
   $('#logo-sprite').innerHTML = sprite('stand', 30);
 
   /* ---------- countdown ---------- */
-  // midterm rescheduled to Mon 26 Oct, 12:00–1:00 PM; comprehensive final Thu 24 Dec at 8 AM (Riyadh)
+  // midterm rescheduled to Mon 26 Oct, 12:00–1:00 PM; final Thu 24 Dec at 8 AM (Riyadh), chapters 2, 3, 6, 7, 9, 14
   const MID_AT = new Date('2026-10-26T12:00:00+03:00').getTime();
   const FIN_AT = new Date('2026-12-24T08:00:00+03:00').getTime();
   const pad = n => String(n).padStart(2, '0');
@@ -1070,7 +1076,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     $('#lede-slides').textContent = CH.reduce((n, c) => n + c.slides.length, 0) + ' slides';
     $('#lede-qs').textContent = allQ.length + ' test-bank questions';
     $('#mode-mid-txt').textContent = `${MID.reduce((n, c) => n + c.questions.length, 0)} questions from Chapters ${MID.map(c => c.id).join(', ')}.`;
-    $('#mode-fin-txt').textContent = `${allQ.length} questions across the chapters here, including Ch. 6. The final also covers Chapters 7 and 11, which aren't on this site yet.`;
+    $('#mode-fin-txt').textContent = `${finQ.length} questions from Chapters 2, 3, 6 and 14. Chapters 7 and 9 (Persuading Consumers, Reference Groups) have slides and textbook only, no test bank yet. Chapters 1, 4 and 5 are not on the final.`;
     const m = misses().length;
     $('#mode-miss-txt').textContent = m ? `${m} question${m === 1 ? '' : 's'} you missed, saved on this device.` : 'Nothing missed yet. Questions you get wrong will collect here.';
     $('#mode-miss').disabled = !m;
@@ -1098,7 +1104,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       const card = el('article', { class: 'world' }, `
         <div class="num" aria-hidden="true">${c.id}</div>
         <h3>${esc(c.title)}</h3>
-        <div class="meta"><span class="chip ${c.exam === 'midterm' ? 'mid' : 'fin'}">${c.exam === 'midterm' ? 'Midterm + Final' : 'Final only'}</span>${c.exam === 'midterm' ? '' : '<span>Not on the midterm</span>'}<span>${c.slides.length} slides</span><span>${tot} questions</span></div>
+        <div class="meta"><span class="chip ${c.exam === 'midterm' ? 'mid' : 'fin'}">${examLabel(c)}</span>${c.exam === 'midterm' ? (onFinal(c) ? '' : '<span>Not on the final</span>') : '<span>Not on the midterm</span>'}<span>${c.slides.length} slides</span><span>${tot} questions</span></div>
         <div class="bar" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div>
         <div class="barlbl">${tot ? `${ok} of ${tot} answered correctly` : 'Slides and textbook only'}</div>
         <div class="acts"><a class="btn" href="#ch${c.id}-slides">Slides</a><a class="btn" href="#ch${c.id}-book">Textbook</a>${tot ? `<a class="btn primary" href="#ch${c.id}-quiz">Practice</a>` : '<span class="btn primary" aria-disabled="true" style="opacity:.45;cursor:default">Practice soon</span>'}</div>`);
@@ -1109,7 +1115,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     const lib = $('#lib-list'); lib.innerHTML = '';
     for (const c of CH) {
       lib.append(el('div', { class: 'lib-row dl3' }, `
-        <div><b><span class="n">CH ${c.id}</span>${esc(c.title)}</b><small>${c.exam === 'midterm' ? 'Midterm + Final' : 'Final only'} · ${c.slides.length} slides · textbook pages ${c.book.first}–${c.book.last}</small></div>
+        <div><b><span class="n">CH ${c.id}</span>${esc(c.title)}</b><small>${examLabel(c)} · ${c.slides.length} slides · textbook pages ${c.book.first}–${c.book.last}</small></div>
         <a class="btn" href="#ch${c.id}-slides">Ch ${c.id} Slides</a>
         <a class="btn" href="#ch${c.id}-book">Ch ${c.id} Textbook</a>
         ${dlBtns(c, false)}`));
@@ -1123,7 +1129,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       const k = c.slides.reduce((n, s) => n + new Set((s.links || []).filter(l => l.kind === 'link').map(l => l.url)).size, 0);
       const extra = [v && `${v} video${v > 1 ? 's' : ''}`, k && `${k} link${k > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
       dl.append(el('div', { class: 'lib-row dl4' }, `
-        <div><b><span class="n">CH ${c.id}</span>${esc(c.title)}</b><small>${c.slides.length} slides${extra ? ' · ' + extra : ''}</small></div>
+        <div><b><span class="n">CH ${c.id}</span>${esc(c.title)}</b><small>${[2, 3, 6, 7, 9, 14].includes(c.id) ? (c.id <= 5 ? 'Midterm + Final' : 'Final') : 'Midterm only'} · ${c.slides.length} slides${extra ? ' · ' + extra : ''}</small></div>
         ${chById(c.id) ? `<a class="btn" href="#ch${c.id}-slides">Pearson Slides</a>` : '<span></span>'}
         <a class="btn primary" href="#ds${c.id}">Open Slides</a>
         ${dlBtns(c, true)}`));
@@ -1454,7 +1460,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     let m;
     if ((m = key.match(/^ch(\d+)-quiz$/))) { const c = chById(m[1]); return { title: c.title, sub: `World ${c.id} · Practice`, qs: c.questions }; }
     if (key === 'quiz-midterm') return { title: 'Midterm Mix', sub: `Chapters ${MID.map(c => c.id).join(', ')}`, qs: MID.flatMap(c => c.questions) };
-    if (key === 'quiz-final') return { title: 'Final Mix', sub: 'All chapters', qs: allQ };
+    if (key === 'quiz-final') return { title: 'Final Mix', sub: 'Chapters 2, 3, 6, 7, 9, 14', qs: finQ };
     return { title: 'Retry My Misses', sub: 'Questions you got wrong', qs: misses().map(id => qById[id]), fixed: true };
   }
   function startQuiz(key, keep) {
