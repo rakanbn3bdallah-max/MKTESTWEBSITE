@@ -756,7 +756,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
   const MID = CH.filter(c => c.exam === 'midterm');
   // Dr. Sultan's final (email, 6 Dec 2026): book chapters 2, 3, 6, 7, 9, 14. On this site Ch. 9 (Communication and
   // Persuading Consumer) is the deck that covers book chapters 7 Persuading Consumers and 9 Reference Groups / WOM.
-  const FINAL_IDS = [2, 3, 6, 9, 14];
+  const FINAL_IDS = [2, 3, 6, 7, 9, 14];
   const onFinal = c => FINAL_IDS.includes(c.id);
   const examLabel = c => c.exam === 'midterm' ? (onFinal(c) ? 'Midterm + Final' : 'Midterm only') : 'Final only';
   const finQ = allQ.filter(q => FINAL_IDS.includes(q.ch));
@@ -1069,7 +1069,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     $('#lede-slides').textContent = CH.reduce((n, c) => n + c.slides.length, 0) + ' slides';
     $('#lede-qs').textContent = allQ.length + ' test-bank questions';
     $('#mode-mid-txt').textContent = `${MID.reduce((n, c) => n + c.questions.length, 0)} questions from Chapters ${MID.map(c => c.id).join(', ')}.`;
-    $('#mode-fin-txt').textContent = `${finQ.length} questions from Chapters 2, 3, 6 and 14. Chapters 7 and 9 (Persuading Consumers, Reference Groups) have slides and textbook only, no test bank yet.`;
+    $('#mode-fin-txt').textContent = `${finQ.length} questions from Chapters 2, 3, 6 and 14. Chapters 7 and 9 have slides and textbook only, no test bank yet.`;
     const m = misses().length;
     $('#mode-miss-txt').textContent = m ? `${m} question${m === 1 ? '' : 's'} you missed, saved on this device.` : 'Nothing missed yet. Questions you get wrong will collect here.';
     $('#mode-miss').disabled = !m;

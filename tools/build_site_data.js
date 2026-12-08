@@ -10,6 +10,7 @@ const chapters = [
   { id: 2, title: 'Consumer Segmentation', exam: 'midterm' },
   { id: 3, title: 'Consumer Motivation and Personality', exam: 'midterm' },
   { id: 6, title: 'Consumer Attitude Formation and Change', exam: 'final' },
+  { id: 7, title: 'Persuading Consumers', exam: 'final' },
   { id: 9, title: 'Communication and Persuading Consumer', exam: 'final' },
   { id: 14, title: 'Consumer Decision-Making and Diffusion of Innovations', exam: 'final' },
 ];
