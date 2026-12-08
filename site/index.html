@@ -1132,7 +1132,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       dl.append(el('div', { class: 'lib-row dl4' }, `
         <div><b><span class="n">CH ${c.id}</span>${esc(c.title)}</b><small>${[2, 3, 6, 7, 9, 14].includes(c.id) ? (c.id <= 5 ? 'Midterm + Final' : 'Final') : 'Midterm only'} · ${c.slides.length} slides${extra ? ' · ' + extra : ''}</small></div>
         ${chById(c.id) ? `<a class="btn" href="#ch${c.id}-slides">Pearson Slides</a>` : '<span></span>'}
-        <a class="btn primary" href="#ds${c.id}">Open Slides</a>
+        <a class="btn primary" href="#ds${c.id}">Dr. Sultan Slides</a>
         ${dlBtns(c, true)}`));
     }
   }
