@@ -132,3 +132,4 @@ separate from the Pearson worlds. Route: `#ds<chapter>` or `#ds<chapter>-<slide>
   YouTube videos added as clickable links at the picture's position with pypdf), and each Pearson chapter as a PDF built
   from its slide images (`Pearson-Ch<N>-<Title>.pdf`; the page computes this name from the chapter title, so rebuild the
   PDF if a title changes). Buttons sit in the Library rows, the Dr. Sultan rows and a "Download These Slides" panel in the reader.
+- Multiple-choice questions are cut to 3 options (1 right + 2 wrong) by `node tools/trim_options.js` after the build (students asked for this, Dec 2026). Run it after every rebuild of data.js.
