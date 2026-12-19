@@ -1082,9 +1082,9 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     $('#mode-miss-txt').textContent = m ? `${m} question${m === 1 ? '' : 's'} you missed, saved on this device.` : 'Nothing missed yet. Questions you get wrong will collect here.';
     $('#mode-miss').disabled = !m;
 
-    // staircase: midterm worlds climb to the midterm flag, then the final-only chapters lead to the final flag
+    // staircase: the worlds lead to the final flag (the midterm flag was removed after the midterm)
     const stairs = $('#stairs'); stairs.innerHTML = '';
-    const order = [...MID, 'flag', ...CH.filter(c => c.exam !== 'midterm'), 'flag-final'];
+    const order = [...MID, ...CH.filter(c => c.exam !== 'midterm'), 'flag-final'];
     // one column per world, so adding a chapter never wraps the staircase; the last column (final flag) keeps room for its banner
     stairs.style.gridTemplateColumns = `repeat(${order.length - 1}, minmax(0, 1fr)) minmax(64px, .8fr)`;
     order.forEach((c, i) => {
