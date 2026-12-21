@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16120E">
+<title>قارئ السلايدات بالعربي · MKT301</title>
+<meta name="description" content="المس أي كلمة إنجليزية في سلايدات الفاينل وتطلع لك ترجمتها بالعربي حسب سياق السلايد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#EEF5F3;--surface:#fff;--ink:#16120E;--muted:#56615E;--line:rgba(22,18,14,.14);--red:#D3241A;--coin:#E9A800;--sky-soft:#D4F1EC;--pipe:#1C8F3B;--edge:#16120E;--shade:#16120E;--hit:rgba(233,168,0,.35);--page:#fff;
+--ar:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif;--en:"Archivo","IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1316;--surface:#162126;--ink:#F2EEE6;--muted:#9DAAA7;--line:rgba(242,238,230,.16);--red:#FF5544;--coin:#FFC93C;--sky-soft:#173438;--pipe:#43C96A;--edge:#34454B;--shade:#04070A;--hit:rgba(255,201,60,.35);--page:#141B1F;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--ar);-webkit-text-size-adjust:100%}
+.en{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+a{color:inherit}
+button,.btn{font:inherit;min-height:44px;padding:0 16px;border:2px solid var(--edge);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:3px 3px 0 var(--shade)}
+button:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shade)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
+button[disabled]{opacity:.45;cursor:default}
+.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header.top{background:#1C1915;color:#E8E1D3;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+header.top h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top a{font-size:15px;color:#CFA54A;text-decoration:none;white-space:nowrap}
+/* intro + deck list */
+.intro{padding:28px 0 8px}
+.intro h2{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0 0 10px}
+.intro p{max-width:62ch;margin:0 0 10px;color:var(--muted)}
+.demo{display:inline-block;background:var(--surface);border:2px solid var(--edge);padding:10px 14px;margin:6px 0 14px;font-size:18px}
+.demo .w{background:var(--hit);outline:2px solid var(--coin);border-radius:3px;padding:0 3px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:12px 0 48px}
+.ch{background:var(--surface);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shade);padding:16px}
+.ch h3{margin:0 0 4px;font-size:19px}
+.ch .n{font-family:var(--en);font-weight:800;color:var(--red)}
+.ch .row{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ch .row .btn{justify-content:space-between;text-align:start}
+.ch .row small{color:var(--muted);font-family:var(--en)}
+/* viewer */
+#viewer{padding:14px 0 240px}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.vbar .ttl{flex:1 1 240px;font-weight:700}
+.vbar .ttl small{display:block;font-weight:400;color:var(--muted);font-family:var(--en)}
+.pg{font-family:var(--en);color:var(--muted);min-width:70px;text-align:center}
+.stage{position:relative;background:var(--page);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shade);margin:0 auto;max-width:1100px;direction:ltr;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage img{display:block;width:100%;height:auto}
+.layer{position:absolute;inset:0}
+.layer span{position:absolute;cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.show .layer span{background:rgba(233,168,0,.13);border-bottom:2px solid rgba(233,168,0,.65)}
+.layer span.on{background:var(--hit)!important;outline:2px solid var(--coin)}
+.layer span.ln{background:rgba(127,224,214,.22)}
+.tip{margin:12px 0 0;color:var(--muted);font-size:15px}
+.load{padding:40px;text-align:center;color:var(--muted)}
+/* bottom sheet */
+#sheet{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:0 10px max(10px,env(safe-area-inset-bottom));pointer-events:none;transform:translateY(110%);transition:transform .2s ease}
+#sheet.open{transform:none}
+#sheet .in{pointer-events:auto;width:100%;max-width:640px;background:var(--surface);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shade);padding:14px 16px 16px;max-height:72vh;overflow:auto}
+.s-top{display:flex;gap:10px;align-items:flex-start}
+#s-word{font-size:30px;font-weight:800;line-height:1.1;flex:1;text-align:left}
+#s-close{width:44px;padding:0;font-size:22px;flex:none}
+.s-say{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.s-say button{min-height:38px;font-size:15px;padding:0 12px}
+#s-ipa{color:var(--muted)}
+#s-ctx{color:var(--muted);font-size:15px;margin:8px 0 10px;text-align:left}
+#s-ctx b{color:var(--ink);background:var(--hit);border-radius:3px;padding:0 2px}
+#s-en{margin:0 0 10px;padding:8px 12px;border-inline-start:4px solid var(--coin);background:var(--sky-soft);text-align:left}
+.lbl{display:block;color:var(--muted);font-size:13px}
+#s-best{font-size:27px;font-weight:700;line-height:1.35;margin:0}
+#s-pos{color:var(--muted);font-size:15px}
+#s-oth{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+#s-oth li{background:var(--sky-soft);padding:2px 10px;border-radius:4px;font-size:16px}
+#s-line{display:none;margin:12px 0 0;padding:10px 12px;background:var(--sky-soft);border:1px solid var(--line)}
+#s-line .ar{font-size:18px}
+#s-line .en{color:var(--muted);font-size:14px;margin-top:6px}
+.s-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#s-alm{background:var(--red);color:#fff;border-color:var(--red)}
+@media (prefers-reduced-motion:reduce){#sheet{transition:none}}
+@media (max-width:700px){#sheet .in{max-height:55vh;padding:10px 12px 12px}#s-word{font-size:24px}#s-best{font-size:22px}#s-ctx{margin:4px 0 6px}#viewer{padding-bottom:60vh}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1 id="hdr">قارئ السلايدات بالعربي</h1><a href="../#trreader">← الرجوع للموقع</a></div></header>
+
+<main class="wrap" id="home">
+  <section class="intro">
+    <h2>المس أي كلمة وتطلع لك ترجمتها</h2>
+    <p>هذا القسم يراعي الطلاب اللي يواجهون صعوبة في قراءة السلايدات اللي بالإنجليزي. افتح سلايدات الفاينل، والمس أي كلمة (حتى الكلمات اللي داخل الصور)، ويطلع لك معناها بالعربي حسب سياق المادة، ونطقها، وزر يترجم الجملة كاملة.</p>
+    <div class="demo en">Marketers don't create needs — they <span class="w">position</span> to wants.</div>
+    <p>كل الترجمات محفوظة في الموقع نفسه، ما تحتاج تسجيل دخول ولا اشتراك، وتشتغل على الجوال والآيباد واللابتوب.</p>
+  </section>
+  <div class="chs" id="chs"><p class="load">جاري التحميل…</p></div>
+</main>
+
+<main class="wrap" id="viewer" hidden>
+  <div class="vbar">
+    <button type="button" id="v-back">القائمة</button>
+    <div class="ttl" id="v-ttl"></div>
+    <button type="button" id="v-show" aria-pressed="false">اظهر الكلمات</button>
+  </div>
+  <div class="vbar">
+    <button type="button" id="v-prev">السابق →</button>
+    <span class="pg" id="v-pg"></span>
+    <button type="button" id="v-next">← التالي</button>
+  </div>
+  <div class="stage" id="stage"><img id="v-img" alt=""><div class="layer" id="layer"></div></div>
+  <p class="tip">المس أي كلمة إنجليزية في السلايد. زر «اظهر الكلمات» يوضّح لك الكلمات اللي تقدر تلمسها. وتقدر تتنقّل بالأسهم في الكيبورد.</p>
+</main>
+
+<aside id="sheet" aria-live="polite">
+  <div class="in" role="dialog" aria-label="ترجمة الكلمة">
+    <div class="s-top"><div id="s-word" class="en"></div><button type="button" id="s-close" aria-label="إغلاق">×</button></div>
+    <div class="s-say">
+      <button type="button" id="s-hear">🔊 اسمع</button>
+      <button type="button" id="s-slow">ببطء</button>
+      <span id="s-ipa" class="en"></span>
+    </div>
+    <div id="s-ctx" class="en"></div>
+    <div id="s-en" class="en"></div>
+    <span class="lbl">المعنى في هذا السلايد</span>
+    <p id="s-best"></p>
+    <div id="s-pos"></div>
+    <ul id="s-oth"></ul>
+    <div id="s-line"><span class="lbl">ترجمة الجملة</span><div class="ar" id="s-line-ar"></div><div class="en" id="s-line-en"></div></div>
+    <div class="s-acts">
+      <button type="button" id="s-lineb" class="primary">ترجم الجملة كاملة</button>
+      <a id="s-alm" class="btn" target="_blank" rel="noopener">افتح في المعاني</a>
+    </div>
+  </div>
+</aside>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+let INDEX = null, DICT = null, deck = null, cur = 1, active = null;
+const decks = {};
+const dictP = get('dict.json').then(d => DICT = d);
+const idxP = get('index.json').then(d => INDEX = d);
+function loadDeck(id) { return decks[id] || (decks[id] = get(id + '.json')); }
+
+/* ---- home list ---- */
+function renderHome() {
+  const box = $('chs'); box.textContent = '';
+  const byCh = {};
+  INDEX.forEach(d => (byCh[d.ch] = byCh[d.ch] || []).push(d));
+  Object.keys(byCh).map(Number).sort((a, b) => a - b).forEach(ch => {
+    const c = document.createElement('div'); c.className = 'ch';
+    const t = byCh[ch].find(d => d.kind === 'pearson') || byCh[ch][0];
+    c.innerHTML = `<h3>الفصل <span class="n">${ch}</span></h3><div class="en" style="color:var(--muted)">${t.title}</div><div class="row"></div>`;
+    const row = c.querySelector('.row');
+    byCh[ch].forEach(d => {
+      const a = document.createElement('a'); a.className = 'btn'; a.href = '#' + d.id + '-1';
+      a.innerHTML = `<span>${d.kind === 'sultan' ? 'سلايدات د. سلطان' : 'سلايدات بيرسون'}</span><small>${d.n} slides</small>`;
+      row.append(a);
+    });
+    box.append(c);
+  });
+}
+
+/* ---- viewer ---- */
+async function openSlide(id, n) {
+  const meta = INDEX.find(d => d.id === id); if (!meta) { location.hash = ''; return; }
+  $('home').hidden = true; $('viewer').hidden = false; closeSheet();
+  $('v-ttl').innerHTML = `الفصل ${meta.ch} · ${meta.kind === 'sultan' ? 'سلايدات د. سلطان' : 'سلايدات بيرسون'}<small>${meta.title}</small>`;
+  $('hdr').textContent = 'الفصل ' + meta.ch;
+  const D = await loadDeck(id);
+  deck = D; cur = Math.min(Math.max(1, n), D.slides.length);
+  const s = D.slides[cur - 1];
+  $('v-pg').textContent = cur + ' / ' + D.slides.length;
+  $('v-prev').disabled = cur === 1; $('v-next').disabled = cur === D.slides.length;
+  const img = $('v-img'); img.src = '../' + s.img; img.alt = 'Slide ' + cur;
+  const L = $('layer'); L.textContent = '';
+  // bigger boxes first so a small word sitting on top of a bigger one still gets its own tap
+  s.w.map((w, i) => [w, i]).sort((a, b) => (b[0][2] - b[0][0]) * (b[0][3] - b[0][1]) - (a[0][2] - a[0][0]) * (a[0][3] - a[0][1])).forEach(([w, i]) => {
+    const [x0, y0, x1, y1, tok] = w;
+    const sp = document.createElement('span');
+    sp.style.left = x0 / 10 + '%'; sp.style.top = y0 / 10 + '%';
+    sp.style.width = Math.max(0.6, (x1 - x0) / 10) + '%'; sp.style.height = Math.max(0.8, (y1 - y0) / 10) + '%';
+    sp.dataset.i = i; sp.setAttribute('role', 'button'); sp.setAttribute('aria-label', tok);
+    L.append(sp);
+  });
+  window.scrollTo(0, 0);
+  // prefetch neighbour image
+  const nx = D.slides[cur]; if (nx) { const p = new Image(); p.src = '../' + nx.img; }
+}
+$('layer').addEventListener('click', e => {
+  const sp = e.target.closest('span'); if (!sp) return;
+  // where boxes overlap (a heading line touching the line under it), take the box whose centre is closest to the finger
+  const R = $('layer').getBoundingClientRect(), x = (e.clientX - R.left) / R.width * 1000, y = (e.clientY - R.top) / R.height * 1000;
+  let best = +sp.dataset.i, bd = Infinity;
+  deck.slides[cur - 1].w.forEach((w, i) => {
+    if (x < w[0] - 2 || x > w[2] + 2 || y < w[1] - 2 || y > w[3] + 2) return;
+    const d = ((x - (w[0] + w[2]) / 2) / Math.max(4, w[2] - w[0])) ** 2 + ((y - (w[1] + w[3]) / 2) / Math.max(4, w[3] - w[1])) ** 2;
+    if (d < bd) { bd = d; best = i; }
+  });
+  pick(best, document.querySelector(`#layer span[data-i="${best}"]`) || sp);
+});
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function pick(i, sp) {
+  const s = deck.slides[cur - 1], w = s.w[i];
+  const [, , , , tok, key, uid] = w;
+  document.querySelectorAll('#layer span.on, #layer span.ln').forEach(n => n.classList.remove('on', 'ln'));
+  sp.classList.add('on'); active = { tok, key, uid };
+  const e = DICT[key] || ['—', '', '', '', ''];
+  const shown = tok.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '') || tok;
+  $('s-word').textContent = shown;
+  $('s-ipa').textContent = e[4] || '';
+  $('s-en').textContent = e[3] || ''; $('s-en').hidden = !e[3];
+  $('s-best').textContent = e[0];
+  $('s-pos').textContent = e[1] || '';
+  const oth = $('s-oth'); oth.textContent = '';
+  (e[2] ? e[2].split('؛') : []).map(x => x.trim()).filter(Boolean).forEach(x => { const li = document.createElement('li'); li.textContent = x; oth.append(li); });
+  const u = uid >= 0 ? deck.u[uid] : null;
+  if (u) {
+    const re = new RegExp('(^|[^A-Za-z])(' + shown.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i');
+    $('s-ctx').innerHTML = esc(u[0]).replace(re, '$1<b>$2</b>');
+  } else $('s-ctx').textContent = '';
+  $('s-line').style.display = 'none';
+  $('s-lineb').hidden = !(u && u[1]);
+  $('s-line-ar').textContent = u ? u[1] : ''; $('s-line-en').textContent = u ? u[0] : '';
+  $('s-alm').href = 'https://www.almaany.com/ar/dict/ar-en/' + encodeURIComponent(key) + '/';
+  $('sheet').classList.add('open');
+  // keep the tapped word visible above the sheet
+  requestAnimationFrame(() => {
+    const r = sp.getBoundingClientRect(), top = $('sheet').querySelector('.in').getBoundingClientRect().top;
+    const sheetTop = window.innerHeight - $('sheet').querySelector('.in').offsetHeight - 16;
+    if (r.bottom > sheetTop - 8) window.scrollBy({ top: r.bottom - sheetTop + 24, behavior: 'smooth' });
+  });
+}
+function closeSheet() { $('sheet').classList.remove('open'); document.querySelectorAll('#layer span.on, #layer span.ln').forEach(n => n.classList.remove('on', 'ln')); active = null; }
+$('s-close').onclick = closeSheet;
+$('s-lineb').onclick = () => {
+  $('s-line').style.display = 'block';
+  if (active && active.uid >= 0) deck.slides[cur - 1].w.forEach((w, i) => { if (w[6] === active.uid) { const n = document.querySelector(`#layer span[data-i="${i}"]`); if (n && !n.classList.contains('on')) n.classList.add('ln'); } });
+};
+function say(rate) {
+  if (!active || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance($('s-word').textContent); u.lang = 'en-US'; u.rate = rate;
+  const v = speechSynthesis.getVoices().find(v => /^en(-|_)US/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+$('s-hear').onclick = () => say(0.95); $('s-slow').onclick = () => say(0.55);
+if (!('speechSynthesis' in window)) { $('s-hear').hidden = $('s-slow').hidden = true; }
+const go = d => { if (deck) location.hash = deck.id + '-' + (cur + d); };
+$('v-prev').onclick = () => go(-1); $('v-next').onclick = () => go(1);
+$('v-back').onclick = () => { location.hash = ''; };
+$('v-show').onclick = () => { const on = $('stage').classList.toggle('show'); $('v-show').setAttribute('aria-pressed', on); $('v-show').textContent = on ? 'اخفِ الكلمات' : 'اظهر الكلمات'; try { localStorage.setItem('tr-show', on ? '1' : ''); } catch (e) {} };
+try { if (localStorage.getItem('tr-show')) $('v-show').click(); } catch (e) {}
+document.addEventListener('keydown', e => {
+  if ($('viewer').hidden) return;
+  if (e.key === 'Escape') closeSheet();
+  // RTL page: ArrowLeft = next, ArrowRight = previous (slides themselves are English, so also accept the usual)
+  if (e.key === 'ArrowRight' && cur > 1) go(-1);
+  if (e.key === 'ArrowLeft' && deck && cur < deck.slides.length) go(1);
+});
+function route() {
+  const h = location.hash.slice(1);
+  const m = h.match(/^((?:p|ds)\d+)(?:-(\d+))?$/);
+  if (m) { openSlide(m[1], +(m[2] || 1)); return; }
+  closeSheet(); $('viewer').hidden = true; $('home').hidden = false; $('hdr').textContent = 'قارئ السلايدات بالعربي';
+  renderHome();
+}
+window.addEventListener('hashchange', route);
+Promise.all([dictP, idxP]).then(route).catch(() => { $('chs').innerHTML = '<p class="load">ما قدرنا نحمّل البيانات. حدّث الصفحة.</p>'; });
+})();
+</script>
+</body>
+</html>

@@ -512,6 +512,16 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
       </div>
     </section>
 
+    <section class="block" id="trreader" dir="rtl" lang="ar">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 style="font-family:var(--body);letter-spacing:0;font-weight:800">ميزة جديدة: قارئ السلايدات بالعربي</h2>
+          <p>هذا القسم يراعي الطلاب اللي يواجهون صعوبة في قراءة السلايدات اللي بالإنجليزي. افتح أي سلايدات من فصول الفاينل (بيرسون أو د. سلطان)، والمس أي كلمة، حتى اللي داخل الصور، ويطلع لك معناها بالعربي حسب سياق المادة، مع النطق وترجمة الجملة كاملة. ما يحتاج تسجيل دخول.</p>
+        </div>
+        <a class="btn primary" href="tr/">افتح قارئ السلايدات بالعربي ←</a>
+      </div>
+    </section>
+
     <section class="block" id="modes">
       <div class="wrap">
         <div class="sec-head">
@@ -1184,11 +1194,11 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
     if ((m = h.match(/^ch(\d+)-quiz$/)) && chById(m[1])) { startQuiz(h); return; }
     if ((m = h.match(/^ds(\d+)(?:-(\d+))?$/)) && dsById(m[1])) { openDeck('ds', +m[1], +(m[2] || 1)); return; }
     if (/^quiz-(midterm|final|misses)$/.test(h)) { startQuiz(h); return; }
-    if (!['home', 'main', 'worlds', 'modes', 'find', 'library', 'sultan'].includes(h)) {
+    if (!['home', 'main', 'worlds', 'modes', 'find', 'library', 'sultan', 'trreader'].includes(h)) {
       show('lost'); window.scrollTo(0, 0); return;
     }
     show('home'); renderHome();
-    if (['worlds', 'modes', 'find', 'library', 'sultan'].includes(h)) { const t = document.getElementById(h); if (t) t.scrollIntoView(); } else window.scrollTo(0, 0);
+    if (['worlds', 'modes', 'find', 'library', 'sultan', 'trreader'].includes(h)) { const t = document.getElementById(h); if (t) t.scrollIntoView(); } else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
   document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g && !g.disabled) location.hash = g.dataset.go; });
