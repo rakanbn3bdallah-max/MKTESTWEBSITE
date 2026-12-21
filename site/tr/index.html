@@ -150,7 +150,8 @@ function renderHome() {
   INDEX.forEach(d => (byCh[d.ch] = byCh[d.ch] || []).push(d));
   Object.keys(byCh).map(Number).sort((a, b) => a - b).forEach(ch => {
     const c = document.createElement('div'); c.className = 'ch';
-    const t = byCh[ch].find(d => d.kind === 'pearson') || byCh[ch][0];
+    byCh[ch].sort((a, b) => (a.kind === 'sultan' ? 0 : 1) - (b.kind === 'sultan' ? 0 : 1));
+    const t = byCh[ch].find(d => d.kind === 'sultan') || byCh[ch][0];
     c.innerHTML = `<h3>الفصل <span class="n">${ch}</span></h3><div class="en" style="color:var(--muted)">${t.title}</div><div class="row"></div>`;
     const row = c.querySelector('.row');
     byCh[ch].forEach(d => {
