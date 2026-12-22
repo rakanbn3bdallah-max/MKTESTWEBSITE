@@ -259,8 +259,8 @@ if (!('speechSynthesis' in window)) { $('s-hear').hidden = $('s-slow').hidden = 
 const go = d => { if (deck) location.hash = deck.id + '-' + (cur + d); };
 $('v-prev').onclick = () => go(-1); $('v-next').onclick = () => go(1);
 $('v-back').onclick = () => { location.hash = ''; };
-$('v-show').onclick = () => { const on = $('stage').classList.toggle('show'); $('v-show').setAttribute('aria-pressed', on); $('v-show').textContent = on ? 'اخفِ الكلمات' : 'اظهر الكلمات'; try { localStorage.setItem('tr-show', on ? '1' : ''); } catch (e) {} };
-try { if (localStorage.getItem('tr-show')) $('v-show').click(); } catch (e) {}
+$('v-show').onclick = () => { const on = $('stage').classList.toggle('show'); $('v-show').setAttribute('aria-pressed', on); $('v-show').textContent = on ? 'اخفِ الكلمات' : 'اظهر الكلمات'; };
+try { localStorage.removeItem('tr-show'); } catch (e) {}
 document.addEventListener('keydown', e => {
   if ($('viewer').hidden) return;
   if (e.key === 'Escape') closeSheet();
