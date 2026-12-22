@@ -41,3 +41,28 @@ json.dump({k:d[k] for k in sorted(used)},open(SITE+'/tr/dict.json','w',encoding=
 index.sort(key=lambda x:(x['ch'],x['kind']))
 json.dump(index,open(SITE+'/tr/index.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print('boxes',nbox,'dropped',drop,'dictkeys',len(used))
+
+# ---- final study guide (deck id "sg") ----
+G=json.load(open('/home/claude/sg/sg_words.json'))
+gar=dict(ar)  # slide translations keyed by slide-unit index; remap by text below
+bytext={units[i]:a for i,a in ar.items()}
+for f in sorted(glob.glob('/home/claude/sg/ut/g*.txt')):
+    for ln in open(f,encoding='utf-8'):
+        i,_,a=ln.rstrip('\n').partition('\t')
+        if i.strip(): bytext[G['units'][int(i)]]=a
+gu={}; gout=[]; gused=set(); gdrop=0
+for k,ws in enumerate(G['pages']):
+    out2=[]
+    for x0,y0,x1,y1,tok,un in ws:
+        kk=key(tok)
+        if kk not in d: gdrop+=1; continue
+        gused.add(kk)
+        gu[un]=[G['units'][un],bytext.get(G['units'][un],'')]
+        out2.append([x0,y0,x1,y1,tok,kk,un])
+    gout.append({'img':'guide/%02d.jpg'%(k+1),'w':out2})
+json.dump({'id':'sg','title':'MKT301 Final Study Guide (Ch 2, 3, 6, 7, 9, 14)','slides':gout,'u':{str(a):b for a,b in gu.items()}},open(SITE+'/tr/sg.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+allk=used|gused
+json.dump({k:d[k] for k in sorted(allk)},open(SITE+'/tr/dict.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+index.insert(0,{'id':'sg','ch':0,'kind':'guide','title':'MKT301 Final Study Guide','n':len(gout)})
+json.dump(index,open(SITE+'/tr/index.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print('guide boxes',sum(len(p['w']) for p in gout),'dropped',gdrop,'missing translations',sum(1 for v in gu.values() if not v[1]))

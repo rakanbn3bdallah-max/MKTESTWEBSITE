@@ -49,6 +49,7 @@ header.top a{font-size:15px;color:#CFA54A;text-decoration:none;white-space:nowra
 .pg{font-family:var(--en);color:var(--muted);min-width:70px;text-align:center}
 .stage{position:relative;background:var(--page);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shade);margin:0 auto;max-width:1100px;direction:ltr;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage img{display:block;width:100%;height:auto}
+.stage.doc{max-width:820px}
 .layer{position:absolute;inset:0}
 .layer span{position:absolute;cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
 .show .layer span{background:rgba(233,168,0,.13);border-bottom:2px solid rgba(233,168,0,.65)}
@@ -150,6 +151,11 @@ function renderHome() {
   INDEX.forEach(d => (byCh[d.ch] = byCh[d.ch] || []).push(d));
   Object.keys(byCh).map(Number).sort((a, b) => a - b).forEach(ch => {
     const c = document.createElement('div'); c.className = 'ch';
+    if (ch === 0) {
+      const g = byCh[0][0];
+      c.innerHTML = `<h3>دليل مذاكرة الفاينل</h3><div class="en" style="color:var(--muted)">${g.title} · Ch 2, 3, 6, 7, 9, 14</div><div class="row"><a class="btn" href="#${g.id}-1"><span>دليل المذاكرة</span><small>${g.n} pages</small></a><a class="btn" href="../summary/"><span>الملخص الشامل والأهمية النسبية</span><small>Summary</small></a></div>`;
+      box.append(c); return;
+    }
     byCh[ch].sort((a, b) => (a.kind === 'sultan' ? 0 : 1) - (b.kind === 'sultan' ? 0 : 1));
     const t = byCh[ch].find(d => d.kind === 'sultan') || byCh[ch][0];
     c.innerHTML = `<h3>الفصل <span class="n">${ch}</span></h3><div class="en" style="color:var(--muted)">${t.title}</div><div class="row"></div>`;
@@ -167,14 +173,15 @@ function renderHome() {
 async function openSlide(id, n) {
   const meta = INDEX.find(d => d.id === id); if (!meta) { location.hash = ''; return; }
   $('home').hidden = true; $('viewer').hidden = false; closeSheet();
-  $('v-ttl').innerHTML = `الفصل ${meta.ch} · ${meta.kind === 'sultan' ? 'سلايدات د. سلطان' : 'سلايدات بيرسون'}<small>${meta.title}</small>`;
-  $('hdr').textContent = 'الفصل ' + meta.ch;
+  $('v-ttl').innerHTML = meta.kind === 'guide' ? `دليل مذاكرة الفاينل<small>${meta.title}</small>` : `الفصل ${meta.ch} · ${meta.kind === 'sultan' ? 'سلايدات د. سلطان' : 'سلايدات بيرسون'}<small>${meta.title}</small>`;
+  $('hdr').textContent = meta.kind === 'guide' ? 'دليل المذاكرة' : 'الفصل ' + meta.ch;
   const D = await loadDeck(id);
   deck = D; cur = Math.min(Math.max(1, n), D.slides.length);
   const s = D.slides[cur - 1];
   $('v-pg').textContent = cur + ' / ' + D.slides.length;
   $('v-prev').disabled = cur === 1; $('v-next').disabled = cur === D.slides.length;
-  const img = $('v-img'); img.src = '../' + s.img; img.alt = 'Slide ' + cur;
+  $('stage').classList.toggle('doc', meta.kind === 'guide');
+  const img = $('v-img'); img.src = '../' + s.img; img.alt = (meta.kind === 'guide' ? 'Page ' : 'Slide ') + cur;
   const L = $('layer'); L.textContent = '';
   // bigger boxes first so a small word sitting on top of a bigger one still gets its own tap
   s.w.map((w, i) => [w, i]).sort((a, b) => (b[0][2] - b[0][0]) * (b[0][3] - b[0][1]) - (a[0][2] - a[0][0]) * (a[0][3] - a[0][1])).forEach(([w, i]) => {
@@ -263,7 +270,7 @@ document.addEventListener('keydown', e => {
 });
 function route() {
   const h = location.hash.slice(1);
-  const m = h.match(/^((?:p|ds)\d+)(?:-(\d+))?$/);
+  const m = h.match(/^((?:p|ds)\d+|sg)(?:-(\d+))?$/);
   if (m) { openSlide(m[1], +(m[2] || 1)); return; }
   closeSheet(); $('viewer').hidden = true; $('home').hidden = false; $('hdr').textContent = 'قارئ السلايدات بالعربي';
   renderHome();
