@@ -49,6 +49,7 @@ header.top a{font-size:15px;color:#CFA54A;text-decoration:none;white-space:nowra
 .pg{font-family:var(--en);color:var(--muted);min-width:70px;text-align:center}
 .stage{position:relative;background:var(--page);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shade);margin:0 auto;max-width:1100px;direction:ltr;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .stage img{display:block;width:100%;height:auto}
+.stage.dk{background:#1E1E1E}
 .stage.doc{max-width:820px}
 .layer{position:absolute;inset:0}
 .layer span{position:absolute;cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
@@ -101,6 +102,7 @@ header.top a{font-size:15px;color:#CFA54A;text-decoration:none;white-space:nowra
   <div class="vbar">
     <button type="button" id="v-back">القائمة</button>
     <div class="ttl" id="v-ttl"></div>
+    <button type="button" id="v-dark" aria-pressed="false">الوضع الليلي</button>
     <button type="button" id="v-show" aria-pressed="false">اظهر الكلمات</button>
   </div>
   <div class="vbar">
@@ -181,7 +183,7 @@ async function openSlide(id, n) {
   $('v-pg').textContent = cur + ' / ' + D.slides.length;
   $('v-prev').disabled = cur === 1; $('v-next').disabled = cur === D.slides.length;
   $('stage').classList.toggle('doc', meta.kind === 'guide');
-  const img = $('v-img'); img.src = '../' + s.img; img.alt = (meta.kind === 'guide' ? 'Page ' : 'Slide ') + cur;
+  const img = $('v-img'); curImg = s.img; img.src = '../' + (darkOn ? 'dk/' : '') + s.img; $('stage').classList.toggle('dk', darkOn); img.alt = (meta.kind === 'guide' ? 'Page ' : 'Slide ') + cur;
   const L = $('layer'); L.textContent = '';
   // bigger boxes first so a small word sitting on top of a bigger one still gets its own tap
   s.w.map((w, i) => [w, i]).sort((a, b) => (b[0][2] - b[0][0]) * (b[0][3] - b[0][1]) - (a[0][2] - a[0][0]) * (a[0][3] - a[0][1])).forEach(([w, i]) => {
@@ -259,6 +261,20 @@ if (!('speechSynthesis' in window)) { $('s-hear').hidden = $('s-slow').hidden = 
 const go = d => { if (deck) location.hash = deck.id + '-' + (cur + d); };
 $('v-prev').onclick = () => go(-1); $('v-next').onclick = () => go(1);
 $('v-back').onclick = () => { location.hash = ''; };
+let darkOn = false, curImg = '';
+function applyDark(img) {
+  if (img) curImg = img;
+  if (!curImg) return;
+  $('stage').classList.toggle('dk', darkOn);
+  $('v-img').src = '../' + (darkOn ? 'dk/' : '') + curImg;
+}
+function setDark(on) {
+  darkOn = on; $('v-dark').setAttribute('aria-pressed', on); $('v-dark').textContent = on ? 'الوضع العادي' : 'الوضع الليلي';
+  try { localStorage.setItem('tr-dark', on ? '1' : ''); } catch (e) {}
+  applyDark();
+}
+$('v-dark').onclick = () => setDark(!darkOn);
+try { if (localStorage.getItem('tr-dark')) setDark(true); } catch (e) {}
 $('v-show').onclick = () => { const on = $('stage').classList.toggle('show'); $('v-show').setAttribute('aria-pressed', on); $('v-show').textContent = on ? 'اخفِ الكلمات' : 'اظهر الكلمات'; };
 try { localStorage.removeItem('tr-show'); } catch (e) {}
 document.addEventListener('keydown', e => {
