@@ -461,7 +461,7 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
 <main id="main">
   <!-- ================= HOME ================= -->
   <div id="view-home">
-    <section class="block" id="guide" style="padding-bottom:0"><div class="wrap"><div class="sec-head"><h2>MKT301 Final Study Guide · Ch 2, 3, 6, 7, 9, 14</h2></div><div class="hero-actions" style="margin-top:12px"><a class="btn primary" href="tr/#sg-1" lang="ar" dir="rtl" style="font-family:var(--body)">ملخص جميع الفصول الشامل</a><a class="btn primary" href="summary/">Summary &amp; relative importance</a><a class="btn" href="downloads/MKT301-Final-Study-Guide-Ch2-14.pdf" download>Download PDF</a></div></div></section>
+    <section class="block" id="guide" style="padding-bottom:0"><div class="wrap"><div class="sec-head"><h2>MKT301 Final Study Guide · Ch 2, 3, 6, 7, 9, 14</h2></div><div class="hero-actions" style="margin-top:12px"><a class="btn primary" href="tr/#sg-1" lang="ar" dir="rtl" style="font-family:var(--body)">ملخص جميع الفصول الشامل</a><a class="btn primary" href="summary/">Summary &amp; relative importance</a><a class="btn" href="downloads/MKT301-Final-Study-Guide-Ch2-14.pdf?v=2" download="MKT301-Final-Study-Guide-Ch2-14.pdf" data-dl="MKT301-Final-Study-Guide-Ch2-14.pdf">Download PDF</a></div></div></section>
     <section class="hero">
       <div class="wrap">
         <div class="hero-grid">
@@ -1620,6 +1620,9 @@ details.whybox summary { cursor: pointer; font-family: var(--display); font-weig
   window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
   initCloud();
 })();
+</script>
+<script>
+document.addEventListener('click',async function(e){var a=e.target.closest&&e.target.closest('a[data-dl]');if(!a)return;e.preventDefault();var t=a.textContent;try{a.textContent='...';var r=await fetch(a.href,{cache:'no-store'});var b=await r.blob();var f=new File([b],a.getAttribute('data-dl'),{type:'application/octet-stream'});var u=URL.createObjectURL(f);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('data-dl');document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);}catch(err){location.href=a.href;}finally{a.textContent=t;}});
 </script>
 </body>
 </html>
